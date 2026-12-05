@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Информация о карте — DURAK</title>
+  <link rel="stylesheet" href="/static/durak.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/static/DURAK%20UP.svg" alt="DURAK — главная"></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="/catalog">Каталог</a>
+      <a href="/about">Общие сведения</a>
+      <a href="/admin">Админ-панель</a>
+      <a href="/login">Войти</a>
+    </nav>
+  </header>
+  <main class="card-detail" aria-label="Информация о карте">
+    <div class="detail-art"><a class="card-face" href="/card<!-- card-query -->" aria-label="Показать рубашку карты"><img src="/static/Card%201.svg" alt=""></a></div>
+    <section class="card-info" aria-label="Сведения о карте">
+      <img class="wordmark" src="/static/DURAK.svg" alt="DURAK">
+      <p>Название: <!-- card-title -->король черви</p>
+      <p>Описание: <!-- card-description -->игральная карта</p>
+      <p>Масть: <!-- card-suit -->Черви</p>
+      <div class="card-nav"><a href="/catalog">← К каталогу</a></div>
+    </section>
+  </main>
+</body>
+</html>

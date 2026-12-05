@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DURAK — Frame 29</title>
+  <style>
+    :root {
+      --header-height: 8%;
+      --header-top: #8b3e3e;
+      --header-bottom: #552525;
+      --stage: #252525;
+      --accent: #bd5050;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      background: var(--stage);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .app {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 320px;
+      overflow: hidden;
+      background: var(--stage);
+    }
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      height: var(--header-height);
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.7% 0 4.8%;
+      background: linear-gradient(180deg, var(--header-top), var(--header-bottom));
+    }
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 5.1vw, 98px);
+      height: 100%;
+    }
+    .top-button {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .top-button:hover { opacity: .82; transform: translateY(-1px); }
+    .top-button:focus-visible { outline: 2px solid #fff; outline-offset: 7px; border-radius: 3px; }
+    .step-button {
+      width: clamp(28px, 2.4vw, 48px);
+      height: 100%;
+    }
+    .step-button svg { width: 100%; height: 70%; overflow: visible; }
+    .step-button text {
+      fill: #fff;
+      font: 800 54px Arial, Helvetica, sans-serif;
+      text-anchor: middle;
+    }
+    .brand-button { width: clamp(120px, 14vw, 260px); }
+    .brand-button svg { width: 100%; height: 76%; overflow: visible; }
+    .brand-button text {
+      fill: #fff;
+      font: 950 61px Arial, Helvetica, sans-serif;
+      letter-spacing: -5px;
+      text-anchor: middle;
+    }
+    .brand-button:hover { transform: scaleX(1.02) translateY(-1px); }
+
+    .stage {
+      position: absolute;
+      inset: var(--header-height) 0 0;
+      overflow: hidden;
+      background: var(--stage);
+    }
+    .cards-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      user-select: none;
+      pointer-events: none;
+    }
+    .logo {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      width: min(37vw, 710px);
+      height: auto;
+      overflow: visible;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .logo-white { top: 4.4%; }
+    .logo-red { top: 58.5%; width: min(37vw, 710px); }
+    .logo text {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 950;
+      letter-spacing: -0.075em;
+      text-anchor: middle;
+    }
+    @media (max-width: 700px) {
+      :root { --header-height: 10%; }
+      .topbar { min-height: 46px; padding-inline: 5%; }
+      .steps { gap: 7vw; }
+      .step-button svg { height: 65%; }
+      .brand-button { width: clamp(110px, 27vw, 160px); }
+      .brand-button text { font-size: 61px; }
+      .logo { width: 58vw; }
+      .logo-red { width: 58vw; top: 60%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar" aria-label="Навигация DURAK">
+      <nav class="steps" aria-label="Шаги">
+        <button class="top-button step-button" type="button" aria-label="Шаг 1"><svg viewBox="0 0 48 60" aria-hidden="true"><text x="24" y="48">1</text></svg></button>
+        <button class="top-button step-button" type="button" aria-label="Шаг 2"><svg viewBox="0 0 48 60" aria-hidden="true"><text x="24" y="48">2</text></svg></button>
+        <button class="top-button step-button" type="button" aria-label="Шаг 3"><svg viewBox="0 0 48 60" aria-hidden="true"><text x="24" y="48">3</text></svg></button>
+      </nav>
+      <button class="top-button brand-button" type="button" aria-label="DURAK — главная"><svg viewBox="0 0 260 70" aria-hidden="true"><text x="130" y="57">DURAK</text></svg></button>
+    </header>
+
+    <section class="stage" aria-label="Заставка игры DURAK">
+      <img class="cards-art" src="static/cards.svg" alt="" draggable="false">
+
+      <!-- Белый логотип — SVG -->
+      <svg class="logo logo-white" viewBox="0 0 700 150" role="img" aria-label="DURAK">
+        <text x="350" y="126" font-size="166" fill="#fff"
+          style="filter: drop-shadow(0px 13px 5px rgba(0,0,0,.55));">DURAK</text>
+      </svg>
+
+      <!-- Красный логотип — SVG -->
+      <svg class="logo logo-red" viewBox="0 0 700 150" role="img" aria-label="DURAK">
+        <text x="350" y="126" font-size="166" fill="#bd5050"
+          style="filter: drop-shadow(0px 10px 4px rgba(0,0,0,.55));">DURAK</text>
+      </svg>
+    </section>
+  </main>
+</body>
+</html>

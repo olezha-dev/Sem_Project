@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Войти — DURAK</title>
+  <link rel="stylesheet" href="/static/durak.css">
+  <script src="/static/forms.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/static/DURAK%20UP.svg" alt="DURAK — главная"></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="/catalog">Каталог</a>
+      <a href="/about">Общие сведения</a>
+      <a href="/admin">Админ-панель</a>
+      <a href="/login" aria-current="page">Войти</a>
+    </nav>
+  </header>
+  <main class="login-layout">
+    <section class="form-panel">
+      <h1>ВОЙТИ</h1><img class="form-progress" src="/static/Progress-linear.svg" alt="">
+      <form method="post" action="/login" class="mockup-form">
+        <label>логин <span>*</span><input name="login" autocomplete="username" maxlength="50" placeholder="Логин" required></label>
+        <label>email <span>*</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="email@example.com" required></label>
+        <label>пароль <span>*</span><input name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Пароль" required></label>
+        <button class="form-submit" type="submit">ВОЙТИ</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

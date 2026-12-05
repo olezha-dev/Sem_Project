@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Административная панель — DURAK</title>
+  <link rel="stylesheet" href="/static/durak.css">
+  <script src="/static/forms.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/static/DURAK%20UP.svg" alt="DURAK — главная"></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="/catalog">Каталог</a>
+      <a href="/about">Общие сведения</a>
+      <a href="/admin" aria-current="page">Админ-панель</a>
+      <a href="/login">Войти</a>
+    </nav>
+  </header>
+  <main class="admin-layout">
+    <div class="admin-preview card-back"><img src="/static/card-back.jpg" alt="Предпросмотр карты"></div>
+    <section class="form-panel">
+      <h1><img src="/static/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D1%83.svg" alt="Создать карточку"></h1><img class="form-progress" src="/static/Progress-linear.svg" alt="">
+      <form method="post" action="/admin/cards" class="mockup-form">
+        <label>название <span>*</span><input name="title" maxlength="100" placeholder="Название карты" required></label>
+        <label>описание <span>*</span><input name="description" maxlength="1000" placeholder="Описание карты" required></label>
+        <label>масть <span>*</span><input name="suit" maxlength="40" placeholder="Масть карты" required></label>
+        <label class="file-field">изображение <span>*</span>
+          <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required>
+          <span class="file-button" aria-hidden="true">+</span>
+        </label>
+        <button class="form-submit" type="submit">СОЗДАТЬ</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
